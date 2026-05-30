@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Text+SC:wght@500;600;700;800;900&family=Big+Shoulders+Text:wght@700;800;900&family=IBM+Plex+Serif:ital,wght@1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Text+SC:wght@500;600;700;800;900&family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;0,900;1,700&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--black);
   color: var(--cream);
-  font-family: 'Big Shoulders Text SC', 'Big Shoulders Text', sans-serif;
+  font-family: 'Source Sans Pro', sans-serif;
   letter-spacing: 0;
 }
 
@@ -50,6 +50,115 @@ body::after {
   mask-image: linear-gradient(180deg, transparent, black 8%, black 92%, transparent);
 }
 
+.podcast-strip {
+  position: relative;
+  z-index: 20;
+  background:
+    linear-gradient(90deg, rgba(197, 141, 51, 0.18), transparent 42%),
+    rgba(3, 5, 4, 0.96);
+  border-bottom: 1px solid rgba(197, 141, 51, 0.4);
+}
+
+.podcast-player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(197, 141, 51, 0.52);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 12px;
+}
+
+.podcast-toggle,
+.podcast-download {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #030504;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.podcast-toggle:hover,
+.podcast-download:hover {
+  background: transparent;
+  color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-bottom: 10px solid transparent;
+  border-left: 16px solid currentColor;
+  border-top: 10px solid transparent;
+}
+
+.pause-icon {
+  width: 16px;
+  height: 20px;
+  border-left: 5px solid currentColor;
+  border-right: 5px solid currentColor;
+}
+
+.podcast-progress {
+  min-width: 0;
+}
+
+.podcast-progress input[type='range'] {
+  width: 100%;
+  height: 18px;
+  margin-top: 10px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.podcast-progress input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border: 1px solid rgba(197, 141, 51, 0.4);
+  background:
+    linear-gradient(90deg, var(--gold-bright) var(--progress), rgba(255, 255, 255, 0.12) 0);
+}
+
+.podcast-progress input[type='range']::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  appearance: none;
+  border: 2px solid #030504;
+  border-radius: 999px;
+  background: var(--gold-bright);
+}
+
+.podcast-progress input[type='range']::-moz-range-track {
+  height: 5px;
+  border: 1px solid rgba(197, 141, 51, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.podcast-progress input[type='range']::-moz-range-progress {
+  height: 5px;
+  background: var(--gold-bright);
+}
+
+.podcast-progress input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #030504;
+  border-radius: 999px;
+  background: var(--gold-bright);
+}
+
 .hero-stage::before {
   position: absolute;
   right: -170px;
@@ -67,22 +176,39 @@ body::after {
   width: auto;
   max-width: 31%;
   object-fit: contain;
-  filter: brightness(1.35) contrast(1.15) drop-shadow(0 0 12px rgba(255, 245, 221, 0.24));
-  opacity: 1;
+  filter: grayscale(1) brightness(1.2) contrast(1.18);
+  mix-blend-mode: screen;
+  opacity: 0.86;
 }
 
 .logo-row {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.035), transparent);
+  background: transparent;
 }
 
 .hero-copy {
   z-index: 4;
 }
 
+h1,
+h2,
+h3,
+.event-box,
+.whatsapp-cta,
+.podcast-player p:first-child,
+.footer-cta p {
+  font-family: 'Big Shoulders Text SC', sans-serif !important;
+}
+
+.hero-title-block,
+.hero-title-block * {
+  font-family: 'Big Shoulders Text SC', sans-serif !important;
+}
+
 .outline-title {
   position: relative;
   z-index: 5;
   color: transparent;
+  font-size: clamp(76px, 16vw, 150px);
   opacity: 0.72;
   -webkit-text-stroke: 2px var(--gold);
 }
@@ -91,11 +217,18 @@ body::after {
   position: relative;
   z-index: 6;
   color: var(--cream);
+  font-size: clamp(62px, 13vw, 154px);
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 239, 209, 0.12);
 }
 
+.hero-title-block,
+.outline-title,
+.title-stack {
+  max-width: 100%;
+  overflow: visible;
+}
+
 .script-word {
-  font-family: 'IBM Plex Serif', serif;
   font-style: italic;
   color: var(--gold);
 }
@@ -104,6 +237,10 @@ body::after {
   z-index: 1;
   animation: jarRise 1s cubic-bezier(0.16, 1, 0.3, 1) both, jarHover 5s ease-in-out 1s infinite;
   filter: drop-shadow(-28px 34px 36px rgba(0, 0, 0, 0.78));
+}
+
+.mobile-jar-wrap {
+  display: none;
 }
 
 .reveal {
@@ -230,17 +367,56 @@ body::after {
 
 @media (max-width: 767px) {
   .hero-stage {
-    min-height: 980px;
+    min-height: auto;
+    padding-top: 20px;
   }
 
   .hero-stage::before {
-    right: -190px;
-    bottom: 210px;
+    top: 150px;
+    right: -230px;
+    bottom: auto;
   }
 
   .jar-float {
-    bottom: -18px;
-    right: -275px;
+    display: none;
+  }
+
+  .mobile-jar-wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    margin: 20px auto 0;
+    width: min(84vw, 340px);
+    place-items: center;
+  }
+
+  .mobile-jar-wrap img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.62));
+    animation: jarRise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-copy {
+    margin-top: 18px;
+  }
+
+  .hero-title-block {
+    width: 100%;
+    margin-top: -50px;
+  }
+
+  .outline-title {
+    font-size: clamp(72px, 20vw, 90px);
+    line-height: 0.76;
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .title-stack {
+    font-size: clamp(56px, 15.5vw, 72px);
+    line-height: 0.82;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   .speaker-frame {
@@ -259,6 +435,23 @@ body::after {
 
   .hero-stage > div > p.hero-copy {
     max-width: 330px;
+  }
+
+  .logo-row img {
+    max-height: 42px;
+    opacity: 0.82;
+  }
+
+  .podcast-player {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .podcast-download {
+    display: none;
+  }
+
+  .time-readout {
+    white-space: nowrap;
   }
 
   .event-box p {
